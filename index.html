@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - %shop%</title>
+<meta name="description" content="Le Bar à Bijoux — fine jewelry in 18K gold and semi-precious stones.">
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="preload" as="image" href="/images/banners/hero.webp">
+</head>
+<body class="home">
+<div id="site-header"></div>
+
+<main>
+  <section class="hero">
+    <img src="/images/banners/hero.webp" alt="Le Bar à Bijoux — fine jewelry">
+    <div class="hero-copy">
+      <div class="script">Let it sparkle</div>
+      <a class="btn-ghost" href="/shop.html">Find your perfect gift</a>
+    </div>
+  </section>
+  <div class="discover"><a class="btn-line" href="/shop.html">Discover the collection</a></div>
+
+  <section class="season">
+    <div class="script">Christmas Vibes</div>
+    <h3>SHOP YOUR CHRISTMAS GIFT</h3>
+    <div class="links">
+      <a href="/shop.html?cat=necklaces">Necklaces</a>
+      <a href="/shop.html?cat=earrings">Earrings</a>
+      <a href="/shop.html?collection=Christmas%20Vibes">Christmas</a>
+    </div>
+  </section>
+
+  <section class="strips">
+    <a class="strip" href="/shop.html?cat=necklaces"><img src="/images/banners/cat-necklaces.webp" alt=""><span>Necklaces<br>&amp; Pendants</span></a>
+    <a class="strip" href="/shop.html?cat=earrings"><img src="/images/banners/cat-earrings.webp" alt=""><span>Earrings</span></a>
+    <a class="strip" href="/shop.html?cat=bracelets"><img src="/images/banners/cat-bracelets.webp" alt=""><span>Bracelets</span></a>
+    <a class="strip" href="/shop.html?cat=rings"><img src="/images/banners/cat-rings.webp" alt=""><span>Rings</span></a>
+    <a class="strip" href="/shop.html?collection=Christmas%20Vibes"><img src="/images/banners/cat-collections.webp" alt=""><span>Christmas Vibes</span></a>
+    <a class="strip" href="/shop.html?collection=Layering"><img src="/images/banners/cat-layering.webp" alt=""><span>Layering</span></a>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Best Sellers</h2><p>Elevate your style with our top-selling jewelry pieces</p></div>
+      <div class="carousel">
+        <button class="arrow prev" aria-label="Previous"><svg viewBox="0 0 28 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M24 2 4 24l20 22"/></svg></button>
+        <div class="track" id="best"></div>
+        <button class="arrow next" aria-label="Next"><svg viewBox="0 0 28 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 2 20 22L4 46"/></svg></button>
+      </div>
+      <div class="center shop-now"><a class="btn-outline-sm" href="/shop.html?best=1">Shop Now</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Special Moments</h2><p>For the latest of this season's greatest, shop our thoughtfully curated collections.</p></div>
+      <div class="moments">
+        <a class="moment" href="/shop.html?occasion=birthday"><img src="/images/products/collier-sparkle.webp" alt="" loading="lazy"><span>Birthday</span></a>
+        <a class="moment" href="/shop.html?occasion=wedding"><img src="/images/products/boucles-tourmaline-rose.webp" alt="" loading="lazy"><span>Wedding</span></a>
+        <a class="moment" href="/shop.html?occasion=evening"><img src="/images/products/collier-onyx.webp" alt="" loading="lazy"><span>Evening</span></a>
+        <a class="moment" href="/shop.html?occasion=everyday"><img src="/images/products/bracelet-turquoise.webp" alt="" loading="lazy"><span>Everyday</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Gift Guide</h2><p>Where wishlists come true. Discover the pieces of their (or your) dreams.</p></div>
+      <div class="prices">
+        <a class="price-tile" href="/shop.html?max=150"><img src="/images/products/bagues-torsadees.webp" alt="" loading="lazy"><span>UNDER 150 USD</span></a>
+        <a class="price-tile" href="/shop.html?min=150&amp;max=300"><img src="/images/products/collier-grenat.webp" alt="" loading="lazy"><span>150-300 USD</span></a>
+        <a class="price-tile" href="/shop.html?min=300&amp;max=500"><img src="/images/products/boucles-tourmaline-cascade.webp" alt="" loading="lazy"><span>300-500 USD</span></a>
+        <a class="price-tile" href="/shop.html?min=500"><img src="/images/products/christmas-vibes.webp" alt="" loading="lazy"><span>OVER 500 USD</span></a>
+      </div>
+      <div class="for">
+        <a class="price-tile" href="/shop.html?cat=necklaces"><img src="/images/banners/hero-2.webp" alt="" loading="lazy"><span>FOR HER</span></a>
+        <a class="price-tile" href="/shop.html?collection=Layering"><img src="/images/banners/cat-layering.webp" alt="" loading="lazy"><span>LAYERING</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/js/core.js"></script>
+<script>
+(async () => {
+  const store = await LB.mountLayout();
+  const best = store.products.filter(p => p.bestSeller);
+  const list = (best.length ? best : store.products).slice(0, 12);
+  const track = document.getElementById('best');
+  track.innerHTML = list.map(p => LB.card(p, store)).join('');
+  const step = () => track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 30 : 300;
+  document.querySelector('.arrow.prev').onclick = () => track.scrollBy({ left: -step() });
+  document.querySelector('.arrow.next').onclick = () => track.scrollBy({ left: step() });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop - %shop%</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="shop-wrap">
+    <h1 class="page-title" id="title">Shop All</h1>
+    <div class="shop">
+      <aside class="side" id="side">
+        <button class="close" style="display:none" data-close-filter aria-label="Close">×</button>
+        <div class="blk">
+          <h5>Price Filter</h5>
+          <div class="range"><div class="bar"></div>
+            <input type="range" id="pmin" aria-label="Minimum price"><input type="range" id="pmax" aria-label="Maximum price">
+          </div>
+          <div class="price-row"><button class="btn-filter" id="apply">Filter</button><span id="plabel"></span></div>
+        </div>
+        <div class="blk" id="f-cat"></div>
+        <div class="blk" id="f-col"></div>
+        <div class="blk" id="f-stone"></div>
+        <div class="blk" id="f-occ"></div>
+      </aside>
+      <section>
+        <button class="mfilter" data-open-filter>Filter</button>
+        <div class="shop-bar">
+          <div class="showing" id="showing"></div>
+          <select class="sort" id="sort" aria-label="Sort">
+            <option value="latest">Sort by latest</option>
+            <option value="price">Sort by price: low to high</option>
+            <option value="price-desc">Sort by price: high to low</option>
+            <option value="name">Sort by name</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="pager" id="pager"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="/js/core.js"></script>
+<script>
+(async () => {
+  const store = await LB.mountLayout();
+  const { esc, money } = LB;
+  const PER = 18;
+  const q = new URLSearchParams(location.search);
+  const state = {
+    cat: q.get('cat') || '', collection: q.get('collection') || '', stone: q.get('stone') || '',
+    occasion: q.get('occasion') || '', best: q.get('best') === '1', search: (q.get('q') || '').trim().toLowerCase(),
+    min: q.get('min') != null ? +q.get('min') : null, max: q.get('max') != null ? +q.get('max') : null,
+    sort: q.get('sort') || 'latest', page: +q.get('page') || 1,
+  };
+  const all = store.products;
+  const prices = all.map(p => +p.price || 0);
+  const lo = Math.floor(Math.min(0, ...prices)), hi = Math.ceil(Math.max(100, ...prices));
+
+  // title
+  const title = document.getElementById('title');
+  if (state.cat) title.textContent = LB.catName(store, state.cat);
+  else if (state.collection && state.collection !== 'all') title.textContent = state.collection;
+  else if (state.collection === 'all') title.textContent = 'Collections';
+  else if (state.best) title.textContent = 'Best Sellers';
+  else if (state.occasion) title.textContent = (LB.OCCASIONS.find(o => o[0] === state.occasion) || [, state.occasion])[1];
+  else if (state.search) title.textContent = 'Search: ' + state.search;
+  document.title = title.textContent + ' - ' + store.settings.shopName;
+
+  // price slider
+  const pmin = document.getElementById('pmin'), pmax = document.getElementById('pmax'), plabel = document.getElementById('plabel');
+  [pmin, pmax].forEach(i => { i.min = lo; i.max = hi; i.step = 1; });
+  pmin.value = state.min ?? lo; pmax.value = state.max ?? hi;
+  const lab = () => { if (+pmin.value > +pmax.value) [pmin.value, pmax.value] = [pmax.value, pmin.value]; plabel.textContent = 'Price: ' + money(pmin.value, store.settings) + ' — ' + money(pmax.value, store.settings); };
+  pmin.oninput = pmax.oninput = lab; lab();
+  document.getElementById('apply').onclick = () => { state.min = +pmin.value; state.max = +pmax.value; state.page = 1; go(); };
+
+  // facet lists
+  function facet(el, label, key, values) {
+    if (!values.length) { el.remove(); return; }
+    el.innerHTML = `<h5 data-toggle>${label}${LB.ICON.chev}</h5><ul>${values.map(([v, n, c]) =>
+      `<li data-k="${key}" data-v="${esc(v)}" class="${state[key] === v ? 'on' : ''}"><span>${esc(n)}</span><span>(${c})</span></li>`).join('')}</ul>`;
+  }
+  const count = (fn) => { const m = new Map(); all.forEach(p => { const v = fn(p); if (v) m.set(v, (m.get(v) || 0) + 1); }); return m; };
+  facet(document.getElementById('f-cat'), 'Category', 'cat', [...count(p => p.category)].map(([v, c]) => [v, LB.catName(store, v), c]));
+  facet(document.getElementById('f-col'), 'Collection', 'collection', [...count(p => p.collection)].map(([v, c]) => [v, v, c]));
+  facet(document.getElementById('f-stone'), 'Stone', 'stone', [...count(p => p.stone)].sort((a, b) => a[0].localeCompare(b[0])).map(([v, c]) => [v, v, c]));
+  const occ = new Map(); all.forEach(p => (p.occasions || []).forEach(o => occ.set(o, (occ.get(o) || 0) + 1)));
+  facet(document.getElementById('f-occ'), 'Occasion', 'occasion', LB.OCCASIONS.filter(([k]) => occ.has(k)).map(([k, n]) => [k, n, occ.get(k)]));
+
+  const side = document.getElementById('side');
+  side.addEventListener('click', e => {
+    const h = e.target.closest('[data-toggle]'); if (h) h.parentElement.classList.toggle('closed');
+    const li = e.target.closest('li[data-k]');
+    if (li) { const k = li.dataset.k; state[k] = state[k] === li.dataset.v ? '' : li.dataset.v; state.page = 1; go(); }
+  });
+  document.querySelector('[data-open-filter]').onclick = () => side.classList.add('open');
+  document.querySelector('[data-close-filter]').onclick = () => side.classList.remove('open');
+
+  const sortSel = document.getElementById('sort');
+  sortSel.value = state.sort; sortSel.onchange = () => { state.sort = sortSel.value; state.page = 1; go(); };
+
+  function go() {
+    const p = new URLSearchParams();
+    for (const k of ['cat', 'collection', 'stone', 'occasion']) if (state[k]) p.set(k, state[k]);
+    if (state.best) p.set('best', '1');
+    if (state.search) p.set('q', state.search);
+    if (state.min != null && state.min > lo) p.set('min', state.min);
+    if (state.max != null && state.max < hi) p.set('max', state.max);
+    if (state.sort !== 'latest') p.set('sort', state.sort);
+    if (state.page > 1) p.set('page', state.page);
+    location.search = p.toString();
+  }
+
+  // filter + sort
+  let list = all.filter(p =>
+    (!state.cat || p.category === state.cat) &&
+    (state.collection === 'all' ? !!p.collection : (!state.collection || p.collection === state.collection)) &&
+    (!state.stone || p.stone === state.stone) &&
+    (!state.occasion || (p.occasions || []).includes(state.occasion)) &&
+    (!state.best || p.bestSeller) &&
+    (state.min == null || +p.price >= state.min) && (state.max == null || +p.price <= state.max) &&
+    (!state.search || [p.name, p.stone, p.description, p.collection, LB.catName(store, p.category)].join(' ').toLowerCase().includes(state.search))
+  );
+  const cmp = { latest: (a, b) => (b.createdAt || 0) - (a.createdAt || 0), price: (a, b) => a.price - b.price, 'price-desc': (a, b) => b.price - a.price, name: (a, b) => a.name.localeCompare(b.name) };
+  list.sort(cmp[state.sort] || cmp.latest);
+
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  state.page = Math.min(state.page, pages);
+  const from = (state.page - 1) * PER, shown = list.slice(from, from + PER);
+  document.getElementById('showing').textContent = list.length ? `Showing ${from + 1}–${from + shown.length} Of ${list.length} Results` : 'No products found';
+  document.getElementById('grid').innerHTML = shown.length ? shown.map(p => LB.card(p, store)).join('') : '<div class="empty-msg">No products were found matching your selection.</div>';
+  if (pages > 1) {
+    const pager = document.getElementById('pager');
+    pager.innerHTML = Array.from({ length: pages }, (_, i) => `<a href="#" data-p="${i + 1}" class="${i + 1 === state.page ? 'on' : ''}">${i + 1}</a>`).join('') + (state.page < pages ? `<a href="#" data-p="${state.page + 1}">→</a>` : '');
+    pager.onclick = e => { const a = e.target.closest('[data-p]'); if (a) { e.preventDefault(); state.page = +a.dataset.p; go(); } };
+  }
+})();
+</script>
+</body>
+</html>

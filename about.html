@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us - %shop%</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page"><div class="shop-wrap"><div class="text-page">
+<h1 class="page-title" style="max-width:none">About Us</h1>
+<h2 id="mission">Our Mission</h2>
+<p>Le Bar à Bijoux creates delicate, feminine jewelry in 18K gold and semi-precious stones: garnet, onyx, tourmaline, labradorite, turquoise and more. Each piece is designed to be worn every day, layered, and loved for years.</p>
+<h2 id="vision">Our Vision</h2>
+<p>We believe fine jewelry should feel personal. A little sparkle, a hint of glamour and an irresistible touch of elegance, for every moment of your life.</p>
+</div></div></main>
+<div id="site-footer"></div>
+<script src="/js/core.js"></script>
+<script>LB.mountLayout().then(s=>{document.querySelectorAll('[data-wa]').forEach(a=>a.href=LB.waLink(s));document.querySelectorAll('[data-ig]').forEach(a=>a.href=s.settings.instagram);document.querySelectorAll('[data-phone]').forEach(a=>{a.textContent=s.settings.phone;a.href='tel:'+String(s.settings.phone).replace(/[^\d+]/g,'')});document.querySelectorAll('[data-addr]').forEach(a=>a.textContent=s.settings.address);});</script>
+</body>
+</html>

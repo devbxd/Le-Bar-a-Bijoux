@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%shop%</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="page">
+  <div class="shop-wrap" id="pdp"></div>
+</main>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<div id="site-footer"></div>
+<script src="/js/core.js"></script>
+<script>
+(async () => {
+  const store = await LB.mountLayout();
+  const { esc, money } = LB;
+  const id = new URLSearchParams(location.search).get('id');
+  const p = store.products.find(x => x.id === id);
+  const root = document.getElementById('pdp');
+  if (!p) {
+    root.innerHTML = '<h1 class="page-title">Product not found</h1><p style="margin:30px 0"><a class="btn-brown" href="/shop.html">Return To Shop</a></p>';
+    return;
+  }
+  document.title = p.name + ' - ' + store.settings.shopName;
+  const imgs = p.images?.length ? p.images : [''];
+  const cat = LB.catName(store, p.category);
+  const waText = `Hello ${store.settings.shopName}! I'm interested in: ${p.name} (${money(p.price, store.settings)})\n${location.href}`;
+  root.innerHTML = `
+    <div class="crumbs"><a href="/">Home</a> / <a href="/shop.html?cat=${esc(p.category)}">${esc(cat)}</a> / ${esc(p.name)}</div>
+    <div class="pdp">
+      <div class="gal${imgs.length > 1 ? "" : " single"}">
+        <div class="thumbs">${imgs.length > 1 ? imgs.map((s, i) => `<button class="${i ? '' : 'on'}" data-i="${i}"><img src="${esc(s)}" alt=""></button>`).join('') : ''}</div>
+        <div class="main" id="main"><img src="${esc(imgs[0])}" alt="${esc(p.name)}"></div>
+      </div>
+      <div class="info">
+        <h1>${esc(p.name)}</h1>
+        <div class="pr">${p.comparePrice ? `<s style="color:#aaa;margin-right:10px">${money(p.comparePrice, store.settings)}</s>` : ''}${money(p.price, store.settings)}</div>
+        <div class="stock ${p.inStock === false ? 'out' : ''}">${p.inStock === false ? 'Out of stock' : 'In stock'}</div>
+        <div class="desc">${esc(p.description || '').replace(/\n/g, '<br>')}</div>
+        ${p.inStock === false ? '' : `<div class="buy">
+          <div class="qty"><button data-q="-1" aria-label="Less">−</button><input id="qty" type="number" value="1" min="1" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div>
+          <button class="btn-brown" id="add">Add To Cart</button>
+        </div>`}
+        <a class="btn-wa" target="_blank" rel="noopener" href="${LB.waLink(store, waText)}">${LB.ICON.wa} Order on WhatsApp</a>
+        <div class="meta">
+          <div><b>Category:</b>${esc(cat)}</div>
+          ${p.metal ? `<div><b>Metal:</b>${esc(p.metal)}</div>` : ''}
+          ${p.stone ? `<div><b>Stone:</b>${esc(p.stone)}</div>` : ''}
+          ${p.collection ? `<div><b>Collection:</b>${esc(p.collection)}</div>` : ''}
+        </div>
+      </div>
+    </div>
+    <section class="related"><div class="sec-head"><h2>You May Also Like</h2></div><div class="grid" id="rel"></div></section>`;
+
+  const main = document.getElementById('main');
+  root.querySelector('.thumbs').onclick = e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    root.querySelectorAll('.thumbs button').forEach(x => x.classList.toggle('on', x === b));
+    main.querySelector('img').src = imgs[+b.dataset.i];
+  };
+  const zoom = document.getElementById('zoom');
+  main.onclick = () => { zoom.querySelector('img').src = main.querySelector('img').src; zoom.classList.add('open'); };
+  zoom.onclick = () => zoom.classList.remove('open');
+  const qty = document.getElementById('qty');
+  root.querySelectorAll('[data-q]').forEach(b => b.onclick = () => qty.value = Math.max(1, (+qty.value || 1) + +b.dataset.q));
+  const add = document.getElementById('add');
+  if (add) add.onclick = () => LB.addToCart(p.id, Math.max(1, +qty.value || 1));
+
+  const rel = store.products.filter(x => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 4);
+  document.getElementById('rel').innerHTML = rel.map(x => LB.card(x, store)).join('');
+})();
+</script>
+</body>
+</html>

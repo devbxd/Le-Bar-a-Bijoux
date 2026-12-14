@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart - %shop%</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page" style="padding-top:100px">
+  <div class="cart-wrap" id="cart"></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/core.js"></script>
+<script>
+(async () => {
+  const store = await LB.mountLayout();
+  const { esc, money, cart } = LB;
+  const root = document.getElementById('cart');
+
+  function render() {
+    const items = cart.get().map(i => ({ ...i, p: store.products.find(p => p.id === i.id) })).filter(i => i.p);
+    if (!items.length) {
+      root.innerHTML = `<div class="notice">${LB.ICON.info}<span>Your Cart Is Currently Empty.</span></div>
+        <div class="cart-btns"><a class="btn-brown" href="/shop.html">Return To Shop</a><a class="btn-brown" style="font-weight:500" href="/">Continue Shopping</a></div>`;
+      return;
+    }
+    const total = items.reduce((a, i) => a + i.qty * i.p.price, 0);
+    root.innerHTML = `
+      <table class="cart-tbl">
+        <thead><tr><th></th><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody>${items.map(i => `<tr>
+          <td class="c-thumb"><a class="thumb" style="display:block" href="/product.html?id=${esc(i.id)}"><img src="${esc(i.p.images?.[0] || '')}" alt=""></a></td>
+          <td><a class="nm" href="/product.html?id=${esc(i.id)}">${esc(i.p.name)}</a></td>
+          <td>${money(i.p.price, store.settings)}</td>
+          <td><div class="qty"><button data-d="-1" data-id="${esc(i.id)}">−</button><input value="${i.qty}" data-id="${esc(i.id)}" type="number" min="1" aria-label="Quantity"><button data-d="1" data-id="${esc(i.id)}">+</button></div></td>
+          <td>${money(i.p.price * i.qty, store.settings)}</td>
+          <td class="c-rm"><button class="rm" data-rm="${esc(i.id)}" aria-label="Remove">×</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div class="totals">
+        <h3>Cart Totals</h3>
+        <div class="row"><span>Subtotal</span><span>${money(total, store.settings)}</span></div>
+        <div class="row"><b style="font-weight:500">Total</b><b style="font-weight:500">${money(total, store.settings)}</b></div>
+        <p class="note">Send your order on WhatsApp: we confirm availability, delivery and payment with you directly.</p>
+        <a class="btn-brown" id="checkout" target="_blank" rel="noopener" href="#">${LB.ICON.wa} Share Your Cart</a>
+      </div>`;
+    const lines = items.map(i => `• ${i.p.name} x${i.qty} — ${money(i.p.price * i.qty, store.settings)}`).join('\n');
+    document.getElementById('checkout').href = LB.waLink(store, `Hello ${store.settings.shopName}! I'd like to order:\n${lines}\n\nTotal: ${money(total, store.settings)}`);
+  }
+  root.addEventListener('click', e => {
+    const d = e.target.closest('[data-d]');
+    if (d) { const it = cart.get().find(i => i.id === d.dataset.id); if (it) cart.qty(it.id, it.qty + +d.dataset.d); render(); }
+    const r = e.target.closest('[data-rm]');
+    if (r) { cart.remove(r.dataset.rm); render(); }
+  });
+  root.addEventListener('change', e => { if (e.target.matches('input[data-id]')) { cart.qty(e.target.dataset.id, +e.target.value || 1); render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

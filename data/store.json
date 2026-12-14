@@ -21,7 +21,7 @@
     {
       "id": "p1",
       "name": "Sparkle Labradorite Necklace",
-      "price": 180,
+      "price": 0,
       "category": "necklaces",
       "stone": "Labradorite",
       "metal": "18K Yellow Gold",
@@ -37,7 +37,7 @@
     {
       "id": "p2",
       "name": "Garnet Cluster Necklace",
-      "price": 190,
+      "price": 0,
       "category": "necklaces",
       "stone": "Garnet",
       "metal": "18K Yellow Gold",
@@ -53,7 +53,7 @@
     {
       "id": "p3",
       "name": "Onyx Cluster Necklace",
-      "price": 190,
+      "price": 0,
       "category": "necklaces",
       "stone": "Onyx",
       "metal": "18K Yellow Gold",
@@ -69,7 +69,7 @@
     {
       "id": "p4",
       "name": "Colorful Tourmaline Cascade Earrings",
-      "price": 260,
+      "price": 0,
       "category": "earrings",
       "stone": "Tourmaline",
       "metal": "18K Yellow Gold",
@@ -85,7 +85,7 @@
     {
       "id": "p5",
       "name": "Pink Tourmaline Drop Earrings",
-      "price": 240,
+      "price": 0,
       "category": "earrings",
       "stone": "Pink Tourmaline",
       "metal": "18K Yellow Gold",
@@ -101,7 +101,7 @@
     {
       "id": "p6",
       "name": "Christmas Vibes Gemstone Necklace",
-      "price": 170,
+      "price": 0,
       "category": "necklaces",
       "stone": "Multicolor",
       "metal": "18K Yellow Gold",
@@ -117,7 +117,7 @@
     {
       "id": "p7",
       "name": "Pink Layering Necklace Set",
-      "price": 220,
+      "price": 0,
       "category": "necklaces",
       "stone": "Pink Quartz",
       "metal": "Gold",
@@ -133,7 +133,7 @@
     {
       "id": "p8",
       "name": "Twisted Gold Ring With Blue Topaz",
-      "price": 120,
+      "price": 0,
       "category": "rings",
       "stone": "Blue Topaz",
       "metal": "Yellow Gold",
@@ -149,7 +149,7 @@
     {
       "id": "p9",
       "name": "Turquoise Evil Eye Bracelet",
-      "price": 95,
+      "price": 0,
       "category": "bracelets",
       "stone": "Turquoise",
       "metal": "Gold",

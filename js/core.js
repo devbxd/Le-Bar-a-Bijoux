@@ -39,6 +39,7 @@
   }
 
   const money = (n, s) => (s?.currency || '$') + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const priceText = (p, s) => (+p.price > 0 ? (p.comparePrice ? '<s>' + money(p.comparePrice, s) + '</s>' : '') + money(p.price, s) : 'Price on request');
   const catName = (store, id) => (store.categories.find((c) => c.id === id) || {}).name || id || '';
   const waLink = (store, text) => 'https://wa.me/' + String(store.settings.whatsapp || '').replace(/\D/g, '') + (text ? '?text=' + encodeURIComponent(text) : '');
 
@@ -79,7 +80,7 @@
     return `<div class="card">
       <a class="ph" href="${url}"><img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">${alt ? `<img class="alt" src="${esc(alt)}" alt="" loading="lazy">` : ''}</a>
       <a class="nm" href="${url}">${esc(p.name)}</a>
-      <div class="pr">${p.comparePrice ? `<s>${money(p.comparePrice, store.settings)}</s>` : ''}${money(p.price, store.settings)}</div>
+      <div class="pr">${priceText(p, store.settings)}</div>
       ${p.inStock === false ? '<div class="sold">Sold out</div>' : `<button class="btn-line" data-add="${esc(p.id)}">Add To Cart</button>`}
     </div>`;
   }
@@ -185,5 +186,5 @@
     return store;
   }
 
-  window.LB = { $, esc, ICON, loadStore, money, catName, waLink, cart, addToCart, toast, card, mountLayout, OCCASIONS };
+  window.LB = { $, esc, ICON, loadStore, money, priceText, catName, waLink, cart, addToCart, toast, card, mountLayout, OCCASIONS };
 })();

@@ -36,21 +36,21 @@
         <tbody>${items.map(i => `<tr>
           <td class="c-thumb"><a class="thumb" style="display:block" href="/product.html?id=${esc(i.id)}"><img src="${esc(i.p.images?.[0] || '')}" alt=""></a></td>
           <td><a class="nm" href="/product.html?id=${esc(i.id)}">${esc(i.p.name)}</a></td>
-          <td>${money(i.p.price, store.settings)}</td>
+          <td>${i.p.price > 0 ? money(i.p.price, store.settings) : "On request"}</td>
           <td><div class="qty"><button data-d="-1" data-id="${esc(i.id)}">−</button><input value="${i.qty}" data-id="${esc(i.id)}" type="number" min="1" aria-label="Quantity"><button data-d="1" data-id="${esc(i.id)}">+</button></div></td>
-          <td>${money(i.p.price * i.qty, store.settings)}</td>
+          <td>${i.p.price > 0 ? money(i.p.price * i.qty, store.settings) : "—"}</td>
           <td class="c-rm"><button class="rm" data-rm="${esc(i.id)}" aria-label="Remove">×</button></td>
         </tr>`).join('')}</tbody>
       </table>
       <div class="totals">
         <h3>Cart Totals</h3>
-        <div class="row"><span>Subtotal</span><span>${money(total, store.settings)}</span></div>
-        <div class="row"><b style="font-weight:500">Total</b><b style="font-weight:500">${money(total, store.settings)}</b></div>
+        ${total > 0 ? `<div class="row"><span>Subtotal</span><span>${money(total, store.settings)}</span></div>
+        <div class="row"><b style="font-weight:500">Total</b><b style="font-weight:500">${money(total, store.settings)}</b></div>` : ""}
         <p class="note">Send your order on WhatsApp: we confirm availability, delivery and payment with you directly.</p>
         <a class="btn-brown" id="checkout" target="_blank" rel="noopener" href="#">${LB.ICON.wa} Share Your Cart</a>
       </div>`;
-    const lines = items.map(i => `• ${i.p.name} x${i.qty} — ${money(i.p.price * i.qty, store.settings)}`).join('\n');
-    document.getElementById('checkout').href = LB.waLink(store, `Hello ${store.settings.shopName}! I'd like to order:\n${lines}\n\nTotal: ${money(total, store.settings)}`);
+    const lines = items.map(i => `• ${i.p.name} x${i.qty}${i.p.price > 0 ? " — " + money(i.p.price * i.qty, store.settings) : ""}`).join('\n');
+    document.getElementById('checkout').href = LB.waLink(store, `Hello ${store.settings.shopName}! I'd like to order:\n${lines}${total > 0 ? '\n\nTotal: ' + money(total, store.settings) : ''}`);
   }
   root.addEventListener('click', e => {
     const d = e.target.closest('[data-d]');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,168 +9,115 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--brown:#685454;--bg:#f6f5f4;--line:#e6e2e0;--ink:#1c1717;--muted:#857a78;--ok:#3c7a4f;--err:#b2433b}
+:root{--brown:#685454;--bg:#f6f5f4;--line:#e6e2e0;--ink:#1c1717;--muted:#857a78;--err:#b2433b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Jost,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+body{font-family:Jost,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.top{background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;position:sticky;top:0;z-index:20}
-.top b{font-weight:300;letter-spacing:.2em;font-size:20px;text-transform:lowercase}
-.top small{letter-spacing:.3em;font-size:10px;margin-left:12px;opacity:.7;text-transform:uppercase}
-.top nav{display:flex;gap:8px}
-.tab{background:none;border:1px solid transparent;color:#fff;padding:8px 16px;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+.top{background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;position:sticky;top:0;z-index:20;gap:10px}
+.top b{font-weight:300;letter-spacing:.2em;font-size:19px;text-transform:lowercase}
+.top nav{display:flex;gap:6px}
+.tab{background:none;border:1px solid transparent;color:#fff;padding:8px 14px;font-size:14px;letter-spacing:.06em;border-radius:6px}
 .tab.on{border-color:#fff}
-.top a{color:#fff;font-size:13px;letter-spacing:.14em;opacity:.8}
-.wrap{max-width:1200px;margin:0 auto;padding:30px 24px 80px}
-.bar{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
-.bar h1{font-weight:400;font-size:22px;letter-spacing:.2em;text-transform:uppercase;margin-right:auto}
-input[type=text],input[type=number],input[type=password],input[type=search],select,textarea{background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:6px;width:100%;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--brown)}
-textarea{min-height:120px;resize:vertical;line-height:1.5}
-.btn{background:var(--brown);color:#fff;border:0;padding:11px 20px;border-radius:6px;letter-spacing:.08em;font-weight:500;white-space:nowrap}
+.top a{color:#fff;font-size:14px;opacity:.85;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 80px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.bar h1{font-weight:400;font-size:22px;letter-spacing:.12em;margin-right:auto}
+input,textarea,select{background:#fff;border:1px solid var(--line);padding:13px 14px;border-radius:8px;width:100%;outline:none;font-size:16px}
+input:focus,textarea:focus,select:focus{border-color:var(--brown)}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.btn{background:var(--brown);color:#fff;border:0;padding:13px 22px;border-radius:8px;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-block}
 .btn:hover{background:#4f3f3f}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:#fff;color:var(--err);border:1px solid #ecc9c5}
 .btn:disabled{opacity:.5;cursor:wait}
-.list{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.row{display:grid;grid-template-columns:64px 1fr 120px 130px 110px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row.head{background:#faf9f8;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.row img{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#eee}
-.row .n{font-weight:500}
-.row .s{font-size:13px;color:var(--muted)}
-.pill{display:inline-block;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:20px;background:#eee;margin-right:4px}
-.pill.g{background:#e3f1e7;color:var(--ok)}.pill.r{background:#f7e3e1;color:var(--err)}.pill.b{background:#efe8e6;color:var(--brown)}
-.form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-label.f span{font-size:11px;text-transform:none;letter-spacing:0;color:#aaa}
-.sec{margin-top:24px}
-.checks{display:flex;gap:22px;flex-wrap:wrap}
-.checks label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
-.checks input{width:18px;height:18px;accent-color:var(--brown)}
-.imgs{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.im{position:relative;width:132px}
-.im img{width:132px;height:165px;object-fit:cover;border-radius:8px;background:#eee;display:block}
-.im .tools{display:flex;justify-content:space-between;margin-top:6px}
-.im .tools button{border:1px solid var(--line);background:#fff;border-radius:5px;width:38px;height:28px}
-.im .first{position:absolute;top:6px;left:6px;background:#000;color:#fff;font-size:10px;letter-spacing:.12em;padding:3px 7px;border-radius:4px}
-.drop{width:132px;height:165px;border:2px dashed #d5cdca;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:10px;cursor:pointer;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.pc .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc .n{font-weight:500;line-height:1.3}
+.pc .p{color:var(--muted);font-size:14px}
+.pc .btn{margin-top:10px;text-align:center}
+.form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px}
+label.f{display:flex;flex-direction:column;gap:8px;font-weight:500}
+label.f small{font-weight:400;color:var(--muted);font-size:13px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap}
+.im{position:relative;width:130px}
+.im img{width:130px;height:162px;object-fit:cover;border-radius:10px;background:#eee;display:block}
+.im .first{position:absolute;top:6px;left:6px;background:#000;color:#fff;font-size:11px;padding:3px 8px;border-radius:5px}
+.im .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.im .main{width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px;font-size:12px}
+.drop{width:130px;height:162px;border:2px dashed #d5cdca;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;gap:4px;cursor:pointer}
 .drop:hover,.drop.over{border-color:var(--brown);color:var(--brown)}
-.drop b{font-size:30px;font-weight:300;line-height:1}
-.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:28px;flex-wrap:wrap}
+.drop b{font-size:34px;font-weight:300;line-height:1}
+.price{display:flex;align-items:center;gap:8px}
+.price span{font-size:18px;color:var(--muted)}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .actions .danger{margin-right:auto}
-.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px;text-align:center}
-.login h1{font-weight:300;letter-spacing:.2em;font-size:24px;text-transform:lowercase}
-.login p{color:var(--muted);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:8px 0 26px}
+.login{max-width:360px;margin:14vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px;text-align:center}
+.login h1{font-weight:300;letter-spacing:.2em;font-size:24px;text-transform:lowercase;margin-bottom:24px}
 .login form{display:flex;flex-direction:column;gap:12px}
-.msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:13px 20px;border-radius:8px;z-index:50;max-width:90vw;font-size:14px;display:none}
+.msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:13px 20px;border-radius:10px;z-index:50;max-width:90vw;font-size:15px;display:none}
 .msg.err{background:var(--err)}
-.warn{background:#fff6e5;border:1px solid #f0d9a8;color:#7a5a17;padding:14px 16px;border-radius:8px;margin-bottom:20px;font-size:14px;line-height:1.5}
+.warn{background:#fff6e5;border:1px solid #f0d9a8;color:#7a5a17;padding:14px 16px;border-radius:10px;margin-bottom:18px;font-size:14px;line-height:1.5}
 .hidden{display:none!important}
-.hint{font-size:13px;color:var(--muted);margin-top:6px}
-@media (max-width:760px){
-  .top{padding:12px 14px;flex-wrap:wrap;gap:8px}
-  .top small{display:none}
-  .row{grid-template-columns:56px 1fr auto}
-  .row img{width:56px;height:56px}
-  .row .c-price,.row .c-state{display:none}
-  .row.head{display:none}
-  .grid2,.grid3{grid-template-columns:1fr}
-  .form{padding:18px}
-  .im,.im img,.drop{width:104px}
-  .im img,.drop{height:130px}
+@media (max-width:600px){
+  .top b{font-size:15px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .pc .b{padding:10px}
+  .pc .n{font-size:14px}
+  .form{padding:16px}
+  .im,.im img,.drop{width:100px}
+  .im img,.drop{height:125px}
 }
 </style>
 </head>
 <body>
 
 <div id="login" class="login">
-  <h1>le bar à bijoux</h1><p>Admin</p>
-  <form id="loginForm"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><button class="btn">Sign in</button></form>
+  <h1>le bar à bijoux</h1>
+  <form id="loginForm"><input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn">Se connecter</button></form>
 </div>
 
 <div id="app" class="hidden">
   <div class="top">
-    <div><b>le bar à bijoux</b><small>Admin</small></div>
-    <nav><button class="tab on" data-tab="products">Products</button><button class="tab" data-tab="settings">Settings</button></nav>
-    <a href="/" target="_blank">View site ↗</a>
+    <b>le bar à bijoux</b>
+    <nav><button class="tab on" data-tab="products">Produits</button><button class="tab" data-tab="settings">Réglages</button></nav>
+    <a href="/" target="_blank">Voir le site ↗</a>
   </div>
 
   <div class="wrap">
-    <div id="noStorage" class="warn hidden">Storage is not connected yet, so changes can't be saved. In Vercel, open the project → <b>Storage</b> → <b>Create</b> → <b>Blob</b> (access <b>Public</b>) → <b>Connect</b>, then <b>Redeploy</b>. The site keeps working with the current products meanwhile.</div>
+    <div id="noStorage" class="warn hidden">Le stockage n'est pas connecté : les modifications ne peuvent pas être enregistrées.</div>
 
-    <!-- PRODUCTS LIST -->
     <section id="v-list">
-      <div class="bar"><h1>Products</h1><input type="search" id="q" placeholder="Search…" style="max-width:260px"><button class="btn" id="new">+ Add product</button></div>
-      <div class="list" id="list"></div>
+      <div class="bar"><h1>Produits</h1><button class="btn" id="new">+ Ajouter</button></div>
+      <div class="cards" id="list"></div>
     </section>
 
-    <!-- PRODUCT FORM -->
     <section id="v-edit" class="hidden">
-      <div class="bar"><h1 id="formTitle">Add product</h1><button class="btn ghost" data-back>← Back</button></div>
+      <div class="bar"><h1 id="formTitle">Nouveau produit</h1><button class="btn ghost" data-back>← Retour</button></div>
       <form class="form" id="pform">
-        <label class="f">Photos <span>First photo = main photo. JPG, PNG, WEBP or HEIC from your phone; they are optimised automatically.</span></label>
+        <label class="f">Photos <small>La première photo est la photo principale.</small></label>
         <div class="imgs" id="imgs"></div>
         <input type="file" id="file" accept="image/*" multiple hidden>
-
-        <div class="grid2 sec">
-          <label class="f">Name<input type="text" name="name" required></label>
-          <label class="f">Category<select name="category" id="catSel"></select></label>
-        </div>
-        <div class="grid3 sec">
-          <label class="f">Price<input type="number" name="price" min="0" step="0.01" required></label>
-          <label class="f">Old price <span>optional, shown crossed out</span><input type="number" name="comparePrice" min="0" step="0.01"></label>
-          <label class="f">Collection <span>optional</span><input type="text" name="collection" list="collections"></label>
-        </div>
-        <datalist id="collections"></datalist>
-        <div class="grid2 sec">
-          <label class="f">Stone<input type="text" name="stone" placeholder="e.g. Garnet" list="stones"></label>
-          <label class="f">Metal<input type="text" name="metal" placeholder="e.g. 18K Yellow Gold"></label>
-        </div>
-        <datalist id="stones"></datalist>
-        <label class="f sec">Description<textarea name="description"></textarea></label>
-        <div class="sec"><label class="f">Occasions</label><div class="checks" id="occ" style="margin-top:10px"></div></div>
-        <div class="sec"><label class="f">Options</label>
-          <div class="checks" style="margin-top:10px">
-            <label><input type="checkbox" name="inStock"> In stock</label>
-            <label><input type="checkbox" name="bestSeller"> Best seller (home page)</label>
-            <label><input type="checkbox" name="visible"> Visible on site</label>
-          </div>
-        </div>
+        <label class="f">Nom<input type="text" name="name" required></label>
+        <label class="f">Prix<div class="price"><span id="cur">$</span><input type="number" name="price" min="0" step="0.01" placeholder="0" inputmode="decimal"></div><small>Laisser 0 pour afficher « Price on request ».</small></label>
+        <label class="f">Catégorie<select name="category" id="catSel"></select></label>
+        <label class="f">Description<textarea name="description"></textarea></label>
         <div class="actions">
-          <button type="button" class="btn danger" id="del">Delete</button>
-          <button type="button" class="btn ghost" data-back>Cancel</button>
-          <button class="btn" id="save">Save product</button>
+          <button type="button" class="btn danger" id="del">Supprimer</button>
+          <button class="btn" id="save">Enregistrer</button>
         </div>
       </form>
     </section>
 
-    <!-- SETTINGS -->
     <section id="v-settings" class="hidden">
-      <div class="bar"><h1>Settings</h1></div>
+      <div class="bar"><h1>Réglages</h1></div>
       <form class="form" id="sform">
-        <div class="grid2">
-          <label class="f">Shop name<input type="text" name="shopName"></label>
-          <label class="f">Tagline (under logo)<input type="text" name="tagline"></label>
-        </div>
-        <label class="f sec">Top bar text<input type="text" name="topbar"></label>
-        <div class="grid3 sec">
-          <label class="f">WhatsApp number <span>with country code, digits only, e.g. 96170123456</span><input type="text" name="whatsapp"></label>
-          <label class="f">Phone (displayed)<input type="text" name="phone"></label>
-          <label class="f">Currency symbol<input type="text" name="currency"></label>
-        </div>
-        <div class="grid3 sec">
-          <label class="f">Instagram link<input type="text" name="instagram"></label>
-          <label class="f">Facebook link<input type="text" name="facebook"></label>
-          <label class="f">Address<input type="text" name="address"></label>
-        </div>
-        <div class="sec">
-          <label class="f">Categories <span>one per line: id | Name (the id is used in links, e.g. necklaces | Necklaces)</span></label>
-          <textarea name="categories" style="margin-top:8px;min-height:130px"></textarea>
-        </div>
-        <div class="actions"><button class="btn">Save settings</button></div>
+        <label class="f">Numéro WhatsApp <small>Avec l'indicatif, ex : 96170123456. Les commandes arrivent sur ce numéro.</small><input type="text" name="whatsapp" inputmode="tel"></label>
+        <label class="f">Téléphone affiché sur le site<input type="text" name="phone" inputmode="tel"></label>
+        <label class="f">Lien Instagram<input type="text" name="instagram"></label>
+        <div class="actions"><button class="btn">Enregistrer</button></div>
       </form>
     </section>
   </div>
@@ -180,19 +127,18 @@ label.f span{font-size:11px;text-transform:none;letter-spacing:0;color:#aaa}
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OCC = [['birthday','Birthday'],['wedding','Wedding'],['evening','Evening'],['everyday','Everyday']];
 let PW = sessionStorage.getItem('lbab_pw') || '';
 let store = null, editing = null, images = [];
 
-function msg(t, err) { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', err ? 6000 : 2600); }
+function msg(t, err) { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', err ? 6000 : 2500); }
 async function api(path, opts = {}) {
-  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-password': PW, ...(opts.headers || {}) } });
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-password': PW } });
   let j = {}; try { j = await r.json(); } catch {}
-  if (!r.ok) throw Object.assign(new Error(j.error || ('Error ' + r.status)), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(r.status === 401 ? 'Mot de passe incorrect' : (j.error || 'Erreur ' + r.status)), { status: r.status });
   return j;
 }
 
-/* ---------- Login ---------- */
+/* Connexion */
 async function login(pw) {
   PW = pw;
   try {
@@ -201,90 +147,70 @@ async function login(pw) {
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
     $('#noStorage').classList.toggle('hidden', !!j.storage);
     await loadStore(); showList();
-  } catch (e) {
-    sessionStorage.removeItem('lbab_pw');
-    msg(e.status === 401 ? 'Wrong password' : 'Cannot reach the server: ' + e.message, true);
-  }
+  } catch (e) { sessionStorage.removeItem('lbab_pw'); msg(e.status === 401 ? 'Mot de passe incorrect' : 'Serveur injoignable', true); }
 }
-$('#loginForm').onsubmit = e => { e.preventDefault(); login($('#pw').value); };
+$('#loginForm').onsubmit = e => { e.preventDefault(); login($('#pw').value.trim()); };
 if (PW) login(PW);
 
 async function loadStore() {
   let s = null;
-  try { const r = await fetch('/api/store?fresh=1', { cache: 'no-store' }); const j = await r.json(); if (Array.isArray(j.products)) s = j; } catch {}
+  try { const j = await (await fetch('/api/store?fresh=1', { cache: 'no-store' })).json(); if (Array.isArray(j.products)) s = j; } catch {}
   if (!s) s = await (await fetch('/data/store.json', { cache: 'no-store' })).json();
-  delete s.source;
-  s.categories ||= []; s.settings ||= {}; s.products ||= [];
+  delete s.source; s.categories ||= []; s.settings ||= {}; s.products ||= [];
   store = s;
 }
-async function saveStore(okText) {
-  await api('/api/store', { method: 'PUT', body: JSON.stringify(store) });
-  msg(okText || 'Saved ✓');
-}
+const save = () => api('/api/store', { method: 'PUT', body: JSON.stringify(store) });
 
-/* ---------- Tabs ---------- */
+/* Onglets */
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
-  if (t.dataset.tab === 'settings') showSettings(); else showList();
+  t.dataset.tab === 'settings' ? showSettings() : showList();
 });
 function show(id) { ['#v-list', '#v-edit', '#v-settings'].forEach(v => $(v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
+const cur = () => store.settings.currency || '$';
 
-/* ---------- List ---------- */
-const catName = id => (store.categories.find(c => c.id === id) || {}).name || id || '—';
+/* Liste */
 function showList() {
   show('#v-list');
-  const q = $('#q').value.trim().toLowerCase();
-  const items = [...store.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).filter(p => !q || (p.name + ' ' + p.stone + ' ' + catName(p.category)).toLowerCase().includes(q));
-  $('#list').innerHTML = `<div class="row head"><span></span><span>Product</span><span class="c-price">Price</span><span class="c-state">Status</span><span></span></div>` +
-    (items.length ? items.map(p => `<div class="row">
-      <img src="${esc(p.images?.[0] || '')}" alt="">
-      <div><div class="n">${esc(p.name)}</div><div class="s">${esc(catName(p.category))}${p.stone ? ' · ' + esc(p.stone) : ''}</div></div>
-      <div class="c-price">${esc(store.settings.currency || '$')}${esc(p.price)}</div>
-      <div class="c-state">${p.visible === false ? '<span class="pill">Hidden</span>' : ''}${p.inStock === false ? '<span class="pill r">Sold out</span>' : '<span class="pill g">In stock</span>'}${p.bestSeller ? '<span class="pill b">★</span>' : ''}</div>
-      <div><button class="btn ghost" data-edit="${esc(p.id)}">Edit</button></div>
-    </div>`).join('') : '<div class="row"><span></span><span class="s">No products</span></div>');
+  const items = [...store.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  $('#list').innerHTML = items.map(p => `<div class="pc">
+    <img src="${esc(p.images?.[0] || '')}" alt="">
+    <div class="b"><div class="n">${esc(p.name)}</div><div class="p">${+p.price > 0 ? cur() + esc(p.price) : 'Prix : 0'}</div>
+    <button class="btn ghost" data-edit="${esc(p.id)}">Modifier</button></div></div>`).join('') || '<p>Aucun produit</p>';
 }
-$('#q').oninput = showList;
 $('#list').onclick = e => { const b = e.target.closest('[data-edit]'); if (b) openForm(store.products.find(p => p.id === b.dataset.edit)); };
 $('#new').onclick = () => openForm(null);
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = showList);
 
-/* ---------- Product form ---------- */
+/* Formulaire produit */
 function openForm(p) {
   editing = p;
-  const f = $('#pform');
-  f.reset();
-  $('#formTitle').textContent = p ? 'Edit product' : 'Add product';
+  const f = $('#pform'); f.reset();
+  $('#formTitle').textContent = p ? 'Modifier' : 'Nouveau produit';
   $('#del').classList.toggle('hidden', !p);
+  $('#cur').textContent = cur();
   $('#catSel').innerHTML = store.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  $('#collections').innerHTML = [...new Set(store.products.map(x => x.collection).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
-  $('#stones').innerHTML = [...new Set(store.products.map(x => x.stone).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
-  $('#occ').innerHTML = OCC.map(([k, v]) => `<label><input type="checkbox" value="${k}" ${p?.occasions?.includes(k) ? 'checked' : ''}> ${v}</label>`).join('');
-  const d = p || { inStock: true, visible: true, bestSeller: false, metal: '18K Yellow Gold', category: store.categories[0]?.id };
-  for (const k of ['name', 'price', 'comparePrice', 'collection', 'stone', 'metal', 'description', 'category']) if (f[k]) f[k].value = d[k] ?? '';
-  f.inStock.checked = d.inStock !== false; f.visible.checked = d.visible !== false; f.bestSeller.checked = !!d.bestSeller;
-  images = [...(d.images || [])];
-  renderImgs();
-  show('#v-edit');
+  f.name.value = p?.name || ''; f.price.value = p ? (p.price || 0) : ''; f.description.value = p?.description || '';
+  f.category.value = p?.category || store.categories[0]?.id || '';
+  images = [...(p?.images || [])];
+  renderImgs(); show('#v-edit');
 }
-
 function renderImgs() {
-  $('#imgs').innerHTML = images.map((src, i) => `<div class="im">${i === 0 ? '<span class="first">MAIN</span>' : ''}<img src="${esc(src)}" alt="">
-    <div class="tools"><button type="button" data-mv="-1" data-i="${i}" title="Move left">←</button><button type="button" data-rm="${i}" title="Remove">✕</button><button type="button" data-mv="1" data-i="${i}" title="Move right">→</button></div></div>`).join('') +
-    `<div class="drop" id="drop"><b>+</b>Add photos<br><small>or drop here</small></div>`;
+  $('#imgs').innerHTML = images.map((src, i) => `<div class="im">${i === 0 ? '<span class="first">Principale</span>' : ''}<img src="${esc(src)}" alt="">
+    <button type="button" class="x" data-rm="${i}" aria-label="Retirer">✕</button>${i ? `<button type="button" class="main" data-main="${i}">Mettre en principale</button>` : ''}</div>`).join('') +
+    `<div class="drop" id="drop"><b>+</b>Ajouter<br>des photos</div>`;
 }
 $('#imgs').addEventListener('click', e => {
   if (e.target.closest('#drop')) return $('#file').click();
   const rm = e.target.closest('[data-rm]'); if (rm) { images.splice(+rm.dataset.rm, 1); renderImgs(); }
-  const mv = e.target.closest('[data-mv]');
-  if (mv) { const i = +mv.dataset.i, j = i + +mv.dataset.mv; if (j >= 0 && j < images.length) { [images[i], images[j]] = [images[j], images[i]]; renderImgs(); } }
+  const mn = e.target.closest('[data-main]'); if (mn) { images.unshift(images.splice(+mn.dataset.main, 1)[0]); renderImgs(); }
 });
 $('#imgs').addEventListener('dragover', e => { e.preventDefault(); $('#drop')?.classList.add('over'); });
 $('#imgs').addEventListener('dragleave', () => $('#drop')?.classList.remove('over'));
 $('#imgs').addEventListener('drop', e => { e.preventDefault(); upload([...e.dataTransfer.files]); });
 $('#file').onchange = e => { upload([...e.target.files]); e.target.value = ''; };
 
-// Resize in the browser (max 2400px, WebP) so uploads stay fast and under the server limit.
+// Redimensionne dans le navigateur (max 2400 px, WebP) pour un envoi rapide.
 function toWebp(file, max = 2400, q = 0.9) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file); const img = new Image();
@@ -298,21 +224,17 @@ function toWebp(file, max = 2400, q = 0.9) {
       while (d.length > 4.2e6 && q > 0.5) { q -= 0.1; d = c.toDataURL('image/webp', q); }
       res(d);
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Unsupported image: ' + file.name)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Format de photo non supporté : ' + file.name)); };
     img.src = url;
   });
 }
 async function upload(files) {
   files = files.filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
-  if (!files.length) return;
-  const name = $('#pform').name.value || 'product';
   for (const f of files) {
-    msg('Uploading ' + f.name + '…');
+    msg('Envoi de la photo…');
     try {
-      const dataUrl = await toWebp(f);
-      const j = await api('/api/upload', { method: 'POST', body: JSON.stringify({ name, dataUrl }) });
-      images.push(j.url); renderImgs();
-      msg('Photo added ✓');
+      const j = await api('/api/upload', { method: 'POST', body: JSON.stringify({ name: $('#pform').name.value || 'produit', dataUrl: await toWebp(f) }) });
+      images.push(j.url); renderImgs(); msg('Photo ajoutée ✓');
     } catch (e) { msg(e.message, true); }
   }
 }
@@ -320,45 +242,37 @@ async function upload(files) {
 $('#pform').onsubmit = async e => {
   e.preventDefault();
   const f = e.target;
-  if (!images.length) return msg('Add at least one photo', true);
-  const data = {
-    name: f.name.value.trim(), price: +f.price.value, comparePrice: f.comparePrice.value ? +f.comparePrice.value : undefined,
-    category: f.category.value, collection: f.collection.value.trim(), stone: f.stone.value.trim(), metal: f.metal.value.trim(),
-    description: f.description.value.trim(), images: [...images],
-    occasions: [...document.querySelectorAll('#occ input:checked')].map(i => i.value),
-    inStock: f.inStock.checked, bestSeller: f.bestSeller.checked, visible: f.visible.checked,
-  };
+  if (!images.length) return msg('Ajoute au moins une photo', true);
+  const data = { name: f.name.value.trim(), price: +f.price.value || 0, description: f.description.value.trim(), category: f.category.value, images: [...images] };
   const before = JSON.stringify(store);
   if (editing) Object.assign(editing, data);
-  else store.products.push({ id: 'p' + Date.now().toString(36), createdAt: Date.now(), ...data });
+  else store.products.push({ id: 'p' + Date.now().toString(36), createdAt: Date.now(), inStock: true, visible: true, ...data });
   $('#save').disabled = true;
-  try { await saveStore('Product saved ✓'); showList(); }
+  try { await save(); msg('Enregistré ✓'); showList(); }
   catch (err) { store = JSON.parse(before); editing = null; msg(err.message, true); }
   finally { $('#save').disabled = false; }
 };
 $('#del').onclick = async () => {
-  if (!editing || !confirm('Delete "' + editing.name + '"?')) return;
+  if (!editing || !confirm('Supprimer « ' + editing.name + ' » ?')) return;
   const before = JSON.stringify(store);
   store.products = store.products.filter(p => p !== editing);
-  try { await saveStore('Product deleted'); showList(); }
+  try { await save(); msg('Produit supprimé'); showList(); }
   catch (err) { store = JSON.parse(before); msg(err.message, true); }
 };
 
-/* ---------- Settings ---------- */
+/* Réglages */
 function showSettings() {
   show('#v-settings');
   const f = $('#sform'), s = store.settings;
-  for (const k of ['shopName', 'tagline', 'topbar', 'whatsapp', 'phone', 'currency', 'instagram', 'facebook', 'address']) f[k].value = s[k] ?? '';
-  f.categories.value = store.categories.map(c => c.id + ' | ' + c.name).join('\n');
+  for (const k of ['whatsapp', 'phone', 'instagram']) f[k].value = s[k] ?? '';
 }
 $('#sform').onsubmit = async e => {
   e.preventDefault();
   const f = e.target, before = JSON.stringify(store);
-  for (const k of ['shopName', 'tagline', 'topbar', 'whatsapp', 'phone', 'currency', 'instagram', 'facebook', 'address']) store.settings[k] = f[k].value.trim();
-  store.settings.whatsapp = store.settings.whatsapp.replace(/\D/g, '');
-  const cats = f.categories.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0]).map(([id, name]) => ({ id: id.toLowerCase().replace(/[^a-z0-9-]+/g, '-'), name: name || id }));
-  if (cats.length) store.categories = cats;
-  try { await saveStore('Settings saved ✓'); }
+  store.settings.whatsapp = f.whatsapp.value.replace(/\D/g, '');
+  store.settings.phone = f.phone.value.trim();
+  store.settings.instagram = f.instagram.value.trim();
+  try { await save(); msg('Enregistré ✓'); }
   catch (err) { store = JSON.parse(before); msg(err.message, true); }
 };
 </script>

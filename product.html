@@ -33,7 +33,7 @@
   document.title = p.name + ' - ' + store.settings.shopName;
   const imgs = p.images?.length ? p.images : [''];
   const cat = LB.catName(store, p.category);
-  const waText = `Hello ${store.settings.shopName}! I'm interested in: ${p.name} (${money(p.price, store.settings)})\n${location.href}`;
+  const waText = `Hello ${store.settings.shopName}! I'm interested in: ${p.name}${+p.price > 0 ? ' (' + money(p.price, store.settings) + ')' : ''}\n${location.href}`;
   root.innerHTML = `
     <div class="crumbs"><a href="/">Home</a> / <a href="/shop.html?cat=${esc(p.category)}">${esc(cat)}</a> / ${esc(p.name)}</div>
     <div class="pdp">
@@ -43,7 +43,7 @@
       </div>
       <div class="info">
         <h1>${esc(p.name)}</h1>
-        <div class="pr">${p.comparePrice ? `<s style="color:#aaa;margin-right:10px">${money(p.comparePrice, store.settings)}</s>` : ''}${money(p.price, store.settings)}</div>
+        <div class="pr">${LB.priceText(p, store.settings)}</div>
         <div class="stock ${p.inStock === false ? 'out' : ''}">${p.inStock === false ? 'Out of stock' : 'In stock'}</div>
         <div class="desc">${esc(p.description || '').replace(/\n/g, '<br>')}</div>
         ${p.inStock === false ? '' : `<div class="buy">

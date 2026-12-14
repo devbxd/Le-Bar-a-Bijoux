@@ -1,6 +1,7 @@
-import { isAdmin, blobReady, readStore, writeStore, send } from './_lib.js';
+import { isAdmin, blobReady, readStore, writeStore, send, useOidc } from './_lib.js';
 
 export default async function handler(req, res) {
+  useOidc(req);
   try {
     if (req.method === 'GET') {
       if (!blobReady()) return send(res, 200, { source: 'none' });

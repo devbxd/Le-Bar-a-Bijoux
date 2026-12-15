@@ -58,7 +58,7 @@ button{cursor:pointer;background:none;border:0}
 .mega a:hover{color:var(--plum)}
 
 /* Home: transparent header over hero */
-.home .hdr{background:transparent;position:absolute;left:0;right:0;top:var(--topbar-h,30px)}
+/* Home header: solid plum like the logo */
 
 /* ---------- Drawer (mobile menu) ---------- */
 .drawer{position:fixed;inset:0;z-index:100;visibility:hidden}
@@ -84,10 +84,10 @@ button{cursor:pointer;background:none;border:0}
 .search .x{position:absolute;top:24px;right:30px;font-size:34px}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:100vh;min-height:640px;max-height:1080px;overflow:hidden;background:#1d1714}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(94,42,68,.7) 0,rgba(94,42,68,0) 34%),linear-gradient(90deg,rgba(70,30,50,.55) 0,rgba(70,30,50,.12) 45%,rgba(0,0,0,0) 70%)}
-.hero-copy{position:absolute;left:5%;top:34%;z-index:2;color:#fff;max-width:27%}
+.hero{position:relative;height:calc(100vh - 240px);min-height:560px;max-height:900px;overflow:hidden;background:#1d1714}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:60% 82%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(70,30,50,.55) 0,rgba(70,30,50,.12) 45%,rgba(0,0,0,0) 70%)}
+.hero-copy{position:absolute;left:5%;top:20%;z-index:2;color:#fff;max-width:27%}
 .hero-copy .script{font-family:var(--script);font-size:clamp(54px,6vw,104px);line-height:1;margin-bottom:28px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
 .btn-ghost{display:inline-block;border:1.5px solid #fff;color:#fff;font-size:clamp(16px,1.6vw,24px);letter-spacing:.08em;padding:12px 24px;white-space:nowrap;text-transform:uppercase;transition:background .3s,color .3s}
 .btn-ghost:hover{background:var(--cream);border-color:var(--cream);color:var(--plum)}
